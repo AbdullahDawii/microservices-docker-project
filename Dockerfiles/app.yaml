@@ -1,0 +1,14 @@
+
+RUN install -y java-11-amazon-corretto-devel java-11-amazon-corretto
+RUN install git maven wget -y
+RUN git clone -b main https://github.com/hkhcoder/vprofile-project.git
+
+FROM tomcat:8-jre11
+RUN rm -rf /usr/local/tomcat/webapps/*
+COPY --from=build_image vprofile-project/target/vprofile-v2.war /usr/local/tomcat/webapps/ROOT.war
+EXPOSE 8080
+WORKDIR /usr/local/tomcat/
+CMD ["catalina.sh", "run"]
+
+
+
