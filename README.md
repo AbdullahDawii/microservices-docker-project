@@ -8,10 +8,23 @@ It includes multiple services such as App, Database, Cache, RabbitMQ, and Web.
 ## 🛠️ Tech Stack
 - **Docker & Docker Compose**
 - **Tomcat (App Service)**
-- **MySQL (Database)**
+- **MySQL 8 (Database)**
 - **Memcached (Cache)**
 - **RabbitMQ (Message Broker)**
 - **Nginx (Web Service)**
+
+---
+
+## 📂 Project structure
+
+```
+docker-compose.yml          # 5 services, healthcheck + start order
+Docker-files/
+  app/Dockerfile            # multi-stage: Maven build → Tomcat 10
+  db/Dockerfile             # MySQL 8 seeded with the app schema
+  web/Dockerfile            # Nginx reverse proxy
+  web/nginvproapp.conf
+```
 
 ---
 
@@ -35,7 +48,13 @@ It includes multiple services such as App, Database, Cache, RabbitMQ, and Web.
 
 ```bash
 # Start all services
-docker-compose up -d
+docker compose up -d --build
+# open http://localhost
 
 # Stop all services
-docker-compose down
+docker compose down
+```
+
+---
+
+Application source: [hkhcoder/vprofile-project](https://github.com/hkhcoder/vprofile-project) (`docker` branch).
